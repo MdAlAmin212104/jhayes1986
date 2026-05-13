@@ -1,0 +1,680 @@
+
+{%- style -%}
+  .image-blocks__container {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  {%- for block in section.blocks -%}
+    #image-block-{{ block.id }} {
+      --overlay-opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
+    }
+  {%- endfor -%}
+{%- endstyle -%}
+
+{%- liquid
+  assign columns = section.blocks.size
+  if columns > 2
+    assign columns = 2
+  endif
+-%}
+
+<div class="image-blocks color-{{ section.settings.color_scheme }} gradient">
+  <div class="image-blocks__container page-width">
+
+    {%- unless section.settings.heading == blank and section.settings.subheading == blank -%}
+      <div class="image-blocks__section-header
+        {% if section.settings.heading_alignment == 'center' %} center{% elsif section.settings.heading_alignment == 'right' %} right{% endif %}">
+        {%- unless section.settings.subheading == blank -%}
+          <p class="image-blocks__section-subheading caption-with-letter-spacing">
+            {{ section.settings.subheading }}
+          </p>
+        {%- endunless -%}
+        {%- unless section.settings.heading == blank -%}
+          <h2 class="image-blocks__section-heading {{ section.settings.heading_size }}">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endunless -%}
+      </div>
+    {%- endunless -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul
+        class="image-blocks__grid list-unstyled"
+        role="list"
+        style="--blocks-count: {{ section.blocks.size }};"
+      >
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign position_class = 'pos-' | append: block.settings.content_position
+            assign has_image = false
+            if block.settings.image != blank
+              assign has_image = true
+            endif
+          -%}
+
+          <li
+            id="image-block-{{ block.id }}"
+            class="image-blocks__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {{ block.shopify_attributes }}
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: {{ forloop.index }};"
+            {% endif %}
+          >
+            <div class="image-blocks__inner">
+
+              {%- comment -%} ── Background image ── {%- endcomment -%}
+              <div class="image-blocks__media">
+                {%- if has_image -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '(min-width: 750px) 50vw, 100vw',
+                      class: 'image-blocks__img',
+                      alt: block.settings.image.alt | escape
+                  }}
+                {%- else -%}
+                  <div class="image-blocks__placeholder">
+                    {{ 'lifestyle-2' | placeholder_svg_tag: 'image-blocks__placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {%- comment -%} ── Dark overlay ── {%- endcomment -%}
+              <div class="image-blocks__overlay" aria-hidden="true"></div>
+
+              {%- comment -%} ── Content ── {%- endcomment -%}
+              <div class="image-blocks__content {{ position_class }}">
+
+                {%- unless block.settings.subheading == blank -%}
+                  <p class="image-blocks__subheading caption-with-letter-spacing">
+                    {{ block.settings.subheading | escape }}
+                  </p>
+                {%- endunless -%}
+
+                {%- unless block.settings.heading == blank -%}
+                  <h3 class="image-blocks__heading {{ block.settings.heading_size }}">
+                    {{ block.settings.heading | escape }}
+                  </h3>
+                {%- endunless -%}
+
+                {%- unless block.settings.description == blank -%}
+                  <div class="image-blocks__description rte">
+                    {{ block.settings.description }}
+                  </div>
+                {%- endunless -%}
+
+                {%- unless block.settings.button_label == blank -%}
+                  <div class="image-blocks__button-wrapper">
+                    <a
+                      {% if block.settings.button_link != blank %}
+                        href="{{ block.settings.button_link }}"
+                      {% else %}
+                        role="link" aria-disabled="true"
+                      {% endif %}
+                      class="image-blocks__button button button--{{ block.settings.button_style }}"
+                    >
+                      {{ block.settings.button_label | escape }}
+                    </a>
+                  </div>
+                {%- endunless -%}
+
+              </div>
+              {%- comment -%} end .image-blocks__content {%- endcomment -%}
+
+            </div>
+            {%- comment -%} end .image-blocks__inner {%- endcomment -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="image-blocks__empty">
+        {{ 'onboarding.no_content' | t }}
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<style>
+  /* ─────────────────────────────────────────
+     IMAGE BLOCKS – SECTION STYLES
+     Dawn-compatible, scoped to section
+  ───────────────────────────────────────── */
+
+  .image-blocks {
+    display: block;
+    width: 100%;
+  }
+
+  .image-blocks__container {
+    /* page-width already applied via Dawn utility class */
+  }
+
+  /* ── Section header ── */
+  .image-blocks__section-header {
+    margin-bottom: 3.2rem;
+  }
+
+  .image-blocks__section-header.center  { text-align: center; }
+  .image-blocks__section-header.right   { text-align: right; }
+
+  .image-blocks__section-subheading {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: rgb(var(--color-foreground));
+    opacity: 0.7;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+  }
+
+  .image-blocks__section-heading {
+    margin: 0;
+  }
+
+  /* ── Grid ── */
+  .image-blocks__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Single block: full width */
+  .image-blocks__grid:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  /* Fallback for browsers without :has – works fine with 2+ blocks */
+
+  /* ── Block item ── */
+  .image-blocks__item {
+    position: relative;
+    list-style: none;
+    border-radius: var(--media-radius, 0.8rem);
+    overflow: hidden;
+  }
+
+  /* Enforce minimum aspect ratio so blocks are never tiny */
+  .image-blocks__inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  /* ── Background image ── */
+  .image-blocks__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .image-blocks__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+
+  .image-blocks__item:hover .image-blocks__img {
+    transform: scale(1.06);
+  }
+
+  /* Placeholder SVG */
+  .image-blocks__placeholder {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(var(--color-foreground), 0.04);
+  }
+
+  .image-blocks__placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── Dark overlay ── */
+  .image-blocks__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: #000;
+    opacity: var(--overlay-opacity, 0.4);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  /* ── Content layer ── */
+  .image-blocks__content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 3.2rem 2.8rem;
+    color: #fff;
+    /* gap between elements */
+    gap: 1.2rem;
+  }
+
+  /* ── 9-position system ── */
+  /* Top row */
+  .image-blocks__content.pos-top_left     { justify-content: flex-start; align-items: flex-start;   text-align: left;   }
+  .image-blocks__content.pos-top_center   { justify-content: flex-start; align-items: center;        text-align: center; }
+  .image-blocks__content.pos-top_right    { justify-content: flex-start; align-items: flex-end;      text-align: right;  }
+  /* Center row */
+  .image-blocks__content.pos-center_left  { justify-content: center;     align-items: flex-start;   text-align: left;   }
+  .image-blocks__content.pos-center_center{ justify-content: center;     align-items: center;        text-align: center; }
+  .image-blocks__content.pos-center_right { justify-content: center;     align-items: flex-end;      text-align: right;  }
+  /* Bottom row */
+  .image-blocks__content.pos-bottom_left  { justify-content: flex-end;   align-items: flex-start;   text-align: left;   }
+  .image-blocks__content.pos-bottom_center{ justify-content: flex-end;   align-items: center;        text-align: center; }
+  .image-blocks__content.pos-bottom_right { justify-content: flex-end;   align-items: flex-end;      text-align: right;  }
+
+  /* ── Typography inside block ── */
+  .image-blocks__subheading {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    line-height: 1.4;
+    /* prevent text-shadow from bleeding */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .image-blocks__heading {
+    margin: 0;
+    color: #fff;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    /* clamp so heading scales between mobile/desktop */
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+  }
+
+  /* Override Dawn heading scale if block sets a specific size */
+  .image-blocks__heading.h0 { font-size: clamp(2.8rem, 5vw, 5.2rem); }
+  .image-blocks__heading.h1 { font-size: clamp(2.4rem, 4vw, 4rem);   }
+  .image-blocks__heading.h2 { font-size: clamp(2rem, 3.5vw, 3.2rem); }
+  .image-blocks__heading.h3 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); }
+
+  .image-blocks__description {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.4rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    /* cap description width for readability */
+    max-width: 48rem;
+  }
+
+  /* Inherit text-align from parent .pos-* classes for rte content */
+  .image-blocks__content.pos-top_center    .image-blocks__description,
+  .image-blocks__content.pos-center_center .image-blocks__description,
+  .image-blocks__content.pos-bottom_center .image-blocks__description {
+    text-align: center;
+  }
+
+  .image-blocks__content.pos-top_right    .image-blocks__description,
+  .image-blocks__content.pos-center_right .image-blocks__description,
+  .image-blocks__content.pos-bottom_right .image-blocks__description {
+    text-align: right;
+  }
+
+  /* ── Button ── */
+  .image-blocks__button-wrapper {
+    margin-top: 0.4rem;
+  }
+
+  .image-blocks__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .image-blocks__button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    border-radius: inherit;
+  }
+
+  .image-blocks__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .image-blocks__button:hover::before {
+    opacity: 1;
+  }
+
+  .image-blocks__button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  /* ── Scroll animation (Dawn's built-in system) ── */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .scroll-trigger.animate--slide-in {
+      animation: slideIn 0.5s ease both;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(2rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* ── Mobile ── */
+  @media screen and (max-width: 749px) {
+    .image-blocks__grid {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+
+    .image-blocks__inner {
+      aspect-ratio: 16 / 9;
+    }
+
+    .image-blocks__content {
+      padding: 2.4rem 2rem;
+      gap: 0.8rem;
+    }
+
+    .image-blocks__description {
+      font-size: 1.3rem;
+    }
+  }
+
+  /* ── Tablet ── */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .image-blocks__grid {
+      gap: 1.6rem;
+    }
+
+    .image-blocks__content {
+      padding: 2.8rem 2.4rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image blocks",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Collections"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore Our World"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h1", "label": "Large"  },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h3", "label": "Small"  }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left",   "label": "Left"   },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right"  }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Color scheme"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "header",
+          "content": "Overlay"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay opacity",
+          "default": 40,
+          "info": "Darker overlay improves text readability"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "New arrivals"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Bold Statement Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading size",
+          "options": [
+            { "value": "h0", "label": "Extra large" },
+            { "value": "h1", "label": "Large"       },
+            { "value": "h2", "label": "Medium"      },
+            { "value": "h3", "label": "Small"       }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Write a short, punchy description that draws visitors in and sets the tone for what's inside.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop now",
+          "info": "Leave empty to hide button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "primary",   "label": "Primary"   },
+            { "value": "secondary", "label": "Secondary" },
+            { "value": "tertiary",  "label": "Tertiary"  }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Text position",
+          "options": [
+            { "value": "top_left",      "label": "Top left"      },
+            { "value": "top_center",    "label": "Top center"    },
+            { "value": "top_right",     "label": "Top right"     },
+            { "value": "center_left",   "label": "Center left"   },
+            { "value": "center_center", "label": "Center center" },
+            { "value": "center_right",  "label": "Center right"  },
+            { "value": "bottom_left",   "label": "Bottom left"   },
+            { "value": "bottom_center", "label": "Bottom center" },
+            { "value": "bottom_right",  "label": "Bottom right"  }
+          ],
+          "default": "bottom_left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image blocks",
+      "blocks": [
+        {
+          "type": "image_block",
+          "settings": {
+            "subheading": "New season",
+            "heading": "Fresh Arrivals",
+            "description": "<p>Discover the latest additions to our collection — crafted with care and designed to last.</p>",
+            "button_label": "Shop now",
+            "content_position": "bottom_left",
+            "overlay_opacity": 40
+          }
+        },
+        {
+          "type": "image_block",
+          "settings": {
+            "subheading": "Limited edition",
+            "heading": "The Signature Series",
+            "description": "<p>A curated selection of statement pieces, available for a short time only.</p>",
+            "button_label": "Explore",
+            "content_position": "center_center",
+            "overlay_opacity": 45
+          }
+        },
+        {
+          "type": "image_block",
+          "settings": {
+            "subheading": "Best sellers",
+            "heading": "Customer Favourites",
+            "description": "<p>Our most-loved styles — the ones your customers keep coming back for.</p>",
+            "button_label": "Browse",
+            "content_position": "bottom_left",
+            "overlay_opacity": 40
+          }
+        },
+        {
+          "type": "image_block",
+          "settings": {
+            "subheading": "Final sale",
+            "heading": "Up to 50% Off",
+            "description": "<p>Limited stock remaining. Shop our end-of-season sale before it's gone.</p>",
+            "button_label": "Shop sale",
+            "content_position": "bottom_right",
+            "overlay_opacity": 50
+          }
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

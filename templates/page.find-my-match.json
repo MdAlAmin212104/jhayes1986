@@ -1,0 +1,267 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_banner_GrUaAV": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_YLdWiE": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Find my match new page.",
+            "heading_size": "h1"
+          }
+        },
+        "text_WcimL8": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Answer a few quick questions to get the best hair for you",
+            "text_style": "body"
+          }
+        },
+        "buttons_gawP6q": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Start Matching",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_YLdWiE",
+        "text_WcimL8",
+        "buttons_gawP6q"
+      ],
+      "custom_css": [
+        "a:-webkit-any-link {color: white;}"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/9b2d40921e9801da12ee568bc54e30d1703d5702b676825582affeaa92c441be.webp",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-4",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "rich_text_WbUbJy": {
+      "type": "rich-text",
+      "blocks": {
+        "text_EWKcdw": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Choosing the right hair extensions is about more than matching a shade or picking a texture—it’s about creating a seamless extension of your natural hair in every way. The most undetectable installs come from balancing color, texture, proportion, and lifestyle.</p><p>Start with <strong>color matching</strong>, which should always be done against your mid-lengths and ends, not your roots. Natural hair often shifts in tone, so matching the most visible portion ensures a smoother blend. If your hair has dimension—highlights, balayage, or lowlights—your extensions should reflect that variation. Pay close attention to undertones as well; warm and cool tones rarely blend well, even when the shade appears similar. When in doubt, a slightly lighter extension is typically more forgiving and easier to customize.</p><p>Next is <strong>texture alignment</strong>. Extensions should mirror how you naturally wear your hair most often, not how it looks on its best day. Straight textures blend best with sleek styling routines, while body wave or loose curl works better for hair that thrives on volume, movement, or heat styling. The less daily manipulation required, the more natural the final result.</p><p>Beyond the basics, several often-overlooked factors determine whether extensions look elevated or obvious:</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_EWKcdw"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "block_width": false,
+        "padding_top": 60,
+        "padding_bottom": 40
+      }
+    },
+    "multicolumn_jj6CjL": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_dYdWra": {
+          "type": "column",
+          "settings": {
+            "title": "Density and Volume Balance",
+            "text": "<p>Density and volume balance matter more than most realize. Fine or medium-density hair can be overwhelmed by overly thick bundles, creating a disconnect between your natural roots and added length. Conversely, thicker natural hair needs fuller bundles to avoid a stringy or patchy appearance. The goal is proportional balance from root to ends.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_QcRGPr": {
+          "type": "column",
+          "settings": {
+            "title": "Length Progression",
+            "text": "<p>Length progression plays a major role in realism. Extremely long extensions on short natural hair can create an unnatural drop in density. A more gradual length transition allows the hair to flow naturally and prevents that “added on” look.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Frxftt": {
+          "type": "column",
+          "settings": {
+            "title": "Cut and Layering",
+            "text": "<p>Cutting and layering are essential for blending. Extensions should rarely be worn blunt unless that is a deliberate stylistic choice. Strategic layering removes harsh lines of demarcation and allows your natural hair to merge into the extensions effortlessly, especially around the face and crown.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_ijVX8j": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Installation Method Compatibility</strong>",
+            "text": "<p>Installation method compatibility is another key factor. Not all extension types suit every hair type or lifestyle. Tape-ins, sew-ins, and clip-ins each behave differently under heat, tension, and styling habits. Choosing the wrong method can affect both longevity and blend.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_JAHxtH": {
+          "type": "column",
+          "settings": {
+            "title": "Maintenance Commitment",
+            "text": "<p>Maintenance commitment should also guide your decision. Some textures and colors require frequent heat styling, toning, or upkeep to stay consistent. If your routine is low-maintenance, opt for textures and shades that air-dry well and don’t require constant adjustment.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_q8Ykjt": {
+          "type": "column",
+          "settings": {
+            "title": "Lighting and Environment Testing",
+            "text": "<p>Lighting and environment testing is often overlooked. Color that looks perfect indoors can shift dramatically in natural sunlight. Always evaluate extensions in daylight before committing, as this is where any mismatch becomes most visible.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_dYdWra",
+        "column_QcRGPr",
+        "column_Frxftt",
+        "column_ijVX8j",
+        "column_JAHxtH",
+        "column_q8Ykjt"
+      ],
+      "custom_css": [
+        "a:-webkit-any-link {color: white;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Guide the user step-by-step Layout",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "Get My Match",
+        "button_link": "shopify://pages/custom-order",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-4",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "rich_text_YTnDYz": {
+      "type": "rich-text",
+      "blocks": {
+        "text_3Kcwic": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Finally, <strong>hair quality</strong> is the foundation of everything. Higher-grade extensions hold tone, respond better to heat, and maintain texture longer, making blending significantly easier. Lower-quality hair often resists styling and can separate from natural strands over time, exposing the install.</p><p>When all of these elements are considered together, extensions stop looking like an accessory and start functioning as part of your natural hair identity. The goal isn’t to “add hair”—it’s to extend what’s already there so seamlessly that no one can tell where yours ends and the extensions begin.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_3Kcwic"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "block_width": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "featured_blog_trkqdk": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.presets.name",
+      "settings": {
+        "blog": "news",
+        "post_limit": 3,
+        "heading": "",
+        "heading_size": "h1",
+        "columns_desktop": 3,
+        "show_view_all": true,
+        "show_image": true,
+        "show_date": false,
+        "show_author": false,
+        "color_scheme": "scheme-4",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "featured_collection_Q8DwB9": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "best-selling",
+        "products_to_show": 4,
+        "title": "The Stylist's Selection",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-4",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner_GrUaAV",
+    "rich_text_WbUbJy",
+    "multicolumn_jj6CjL",
+    "rich_text_YTnDYz",
+    "featured_blog_trkqdk",
+    "featured_collection_Q8DwB9"
+  ]
+}

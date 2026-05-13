@@ -1,0 +1,539 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_tWTybw": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_ABTXUf": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NEWEDIT05425__2.png",
+            "image_overlay_opacity": 40,
+            "heading": "Seductive Strands",
+            "heading_size": "h1",
+            "subheading": "Premium 100% human hair designed for softness, volume, and effortless beauty. Elevate your look with every strand.",
+            "button_label": "Shop Now",
+            "link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "bottom-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "left",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "slide_fMHp4V": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NewEDIT05178__2.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "Unleash Your Signature Look",
+            "heading_size": "h1",
+            "subheading": "From sleek straight to bold curls, our luxury bundles and lace pieces give you the perfect install every time.",
+            "button_label": "Shop Collection",
+            "link": "shopify://collections/best-selling",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "bottom-right",
+            "text_alignment": "left",
+            "text_alignment_mobile": "left",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "slide_XhpYbr": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_axsa4zaxsa4zaxsa.png",
+            "image_overlay_opacity": 0,
+            "heading": "Where Beauty Meets Luxury",
+            "heading_size": "h1",
+            "subheading": "Experience thick, long-lasting, and salon-quality hair made for women who demand perfection.",
+            "button_label": "Explore Now",
+            "link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "bottom-left",
+            "text_alignment": "left",
+            "text_alignment_mobile": "left",
+            "color_scheme": "scheme-4"
+          }
+        }
+      },
+      "block_order": [
+        "slide_ABTXUf",
+        "slide_fMHp4V",
+        "slide_XhpYbr"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.slideshow__controls--border-radius-mobile {border-bottom-right-radius: 0; border-bottom-left-radius: 0; }}",
+        ".button,.button-label,.shopify-challenge__button,.customer button {color: white;}"
+      ],
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "slider_visual": "dots",
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "scrolling_eHUKnW": {
+      "type": "scrolling",
+      "blocks": {
+        "item_EFTnKz": {
+          "type": "item",
+          "settings": {
+            "text": "Confidence Starts with Your Hair",
+            "link": ""
+          }
+        },
+        "item_L87ecf": {
+          "type": "item",
+          "settings": {
+            "text": "Luxury Hair That Moves Like You Do",
+            "link": ""
+          }
+        },
+        "item_wqrkm4": {
+          "type": "item",
+          "settings": {
+            "text": "Soft. Thick. Long-Lasting. Always Seductive",
+            "link": ""
+          }
+        },
+        "item_jypyic": {
+          "type": "item",
+          "settings": {
+            "text": "Elevate Your Style with Every Strand",
+            "link": ""
+          }
+        },
+        "item_gjCUUF": {
+          "type": "item",
+          "settings": {
+            "text": "Where Beauty Meets Confidence",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_EFTnKz",
+        "item_L87ecf",
+        "item_wqrkm4",
+        "item_jypyic",
+        "item_gjCUUF"
+      ],
+      "name": "Scrolling",
+      "settings": {
+        "pause_on_hover": true,
+        "speed": 100,
+        "image_height": 20,
+        "item_gap": 100,
+        "image_text_gap": 0,
+        "image_border_radius": 0,
+        "font_size": 25,
+        "full_width": true,
+        "content_width": 90,
+        "padding_desktop": 20,
+        "padding_tablet_mobile": 14,
+        "margin_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "margin_tablet_mobile": 0,
+        "margin_bottom_tablet_mobile": 0,
+        "background_color": "#0b0b0b",
+        "foreground_color": "#ffffff"
+      }
+    },
+    "collage_WqMekj": {
+      "type": "collage",
+      "blocks": {
+        "collection_gMKPNV": {
+          "type": "collection",
+          "settings": {
+            "collection": "bundles"
+          }
+        },
+        "collection_FamiTL": {
+          "type": "collection",
+          "settings": {
+            "collection": "closures"
+          }
+        },
+        "collection_UBdtzY": {
+          "type": "collection",
+          "settings": {
+            "collection": "wigs"
+          }
+        }
+      },
+      "block_order": [
+        "collection_gMKPNV",
+        "collection_FamiTL",
+        "collection_UBdtzY"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "heading": "Multimedia collage",
+        "heading_size": "h1",
+        "desktop_layout": "left",
+        "mobile_layout": "column",
+        "card_styles": "product-card-wrapper",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_blocks_8mGhKX": {
+      "type": "image-blocks",
+      "blocks": {
+        "image_block_cmbnWV": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/nnnewEDITfc05223__2_a86a4804-fb0e-4420-8e58-a0264e76d58c.png",
+            "overlay_opacity": 40,
+            "subheading": "",
+            "heading": "Body Wave Bundles",
+            "heading_size": "h2",
+            "description": "<p>Effortless waves with natural volume and movement for a flawless everyday glam look.</p>",
+            "button_label": "Shop Body Wave",
+            "button_link": "shopify://collections/best-selling",
+            "button_style": "secondary",
+            "content_position": "bottom_left"
+          }
+        },
+        "image_block_nFQcpY": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/NEWEDIT05425__2_bf61b9f7-7ec0-4f46-9251-06eeec970e14.png",
+            "overlay_opacity": 40,
+            "subheading": "",
+            "heading": "Straight Bundles",
+            "heading_size": "h2",
+            "description": "<p>Smooth, silky strands designed for a clean, elegant, and timeless finish.</p>",
+            "button_label": "Shop Straight",
+            "button_link": "shopify://collections/all",
+            "button_style": "secondary",
+            "content_position": "bottom_left"
+          }
+        },
+        "image_block_4HNjCd": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/NewEDIT05178__2.png",
+            "overlay_opacity": 20,
+            "subheading": "",
+            "heading": "Curly Bundles",
+            "heading_size": "h2",
+            "description": "<p>Bouncy, voluminous curls that make a statement while staying soft.</p>",
+            "button_label": "Shop Curly",
+            "button_link": "shopify://collections/all",
+            "button_style": "primary",
+            "content_position": "bottom_right"
+          }
+        },
+        "image_block_BtPkEg": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/NewEDIT04844__2.png",
+            "overlay_opacity": 40,
+            "subheading": "",
+            "heading": "Closures & Frontals",
+            "heading_size": "h2",
+            "description": "<p>Achieve a natural hairline with HD lace for a seamless, undetectable blend.</p>",
+            "button_label": "Shop Lace",
+            "button_link": "shopify://collections/all",
+            "button_style": "primary",
+            "content_position": "bottom_left"
+          }
+        }
+      },
+      "block_order": [
+        "image_block_cmbnWV",
+        "image_block_nFQcpY",
+        "image_block_4HNjCd",
+        "image_block_BtPkEg"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a:empty,ul:empty,dl:empty,div:empty,section:empty,article:empty,p:empty,h1:empty,h2:empty,h3:empty,h4:empty,h5:empty,h6:empty {display: block;}",
+        "a:-webkit-any-link {color: white;}"
+      ],
+      "name": "Image blocks",
+      "settings": {
+        "subheading": "Luxury Hair Collection",
+        "heading": "Find Your Perfect Match",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "color_scheme": "scheme-4",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "17751194010a94ec44": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-4",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "collection_tabs_JYQJxa": {
+      "type": "collection-tabs",
+      "name": "Collection tabs",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "heading": "Shop by collection",
+        "heading_alignment": "center",
+        "heading_size": 32,
+        "tab_alignment": "center",
+        "active_tab_color": "#ffffff",
+        "tab_label_1": "New arrivals",
+        "collection_1": "best-selling",
+        "tab_label_2": "Best sellers",
+        "collection_2": "best-selling",
+        "tab_label_3": "Featured",
+        "collection_3": "best-selling",
+        "tab_label_4": "Sale",
+        "collection_4": "frontpage",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_tablet": "2",
+        "columns_mobile": "1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none"
+      }
+    },
+    "slider_text_w7ygdX": {
+      "type": "slider-text",
+      "blocks": {
+        "slide_dmCrCx": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/312EB422-157E-4377-A17C-6A7139E9C45D.jpg",
+            "title": "Luxury Hair, Redefined",
+            "button": "Shop Now",
+            "url": "shopify://collections/all"
+          }
+        },
+        "slide_UT8WBG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/styled-hair-extensions-beauty-salon.jpg",
+            "title": "100% Human Hair Perfection",
+            "button": "Explore Collection",
+            "url": "shopify://collections"
+          }
+        },
+        "slide_LWwCp9": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/4E80D102-3CF9-43E4-88DF-499B68A6E238.jpg",
+            "title": "Confidence in Every Strand",
+            "button": "Discover More",
+            "url": "shopify://collections/all"
+          }
+        },
+        "slide_fCQcd8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NEWEDIT04971__2.jpg",
+            "title": "Straight, Waves & Curls — Your Style, Your Way",
+            "button": "View Styles",
+            "url": "shopify://collections/best-selling"
+          }
+        },
+        "slide_ybiQib": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NEWEDIT05697__2.jpg",
+            "title": "Soft. Thick. Long-Lasting Beauty",
+            "button": "Shop Premium Hair",
+            "url": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dmCrCx",
+        "slide_UT8WBG",
+        "slide_LWwCp9",
+        "slide_fCQcd8",
+        "slide_ybiQib"
+      ],
+      "name": "Slider",
+      "settings": {
+        "slider_view": 4,
+        "slider_view_mobile": 1.5,
+        "slider_rotate": 0,
+        "card_padding_vertical": 46,
+        "card_padding_vertical_mobile": 24,
+        "card_padding_horizontal": 40,
+        "card_padding_horizontal_mobile": 30,
+        "card_radius": 12,
+        "card_border_thickness": 0,
+        "card_shadow": true,
+        "card_ratio": "portrait",
+        "card_ratio_mobile": "portrait",
+        "card_overlay": 0.2,
+        "content_horizontal_position": "center",
+        "content_horizontal_position_mobile": "center",
+        "content_vertical_position": "end",
+        "content_vertical_position_mobile": "end",
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 28,
+        "title_size_mobile": 28,
+        "title_height": 130,
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 14,
+        "button_size_mobile": 14,
+        "button_height": 100,
+        "button_mt": 16,
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 20,
+        "button_radius": 0,
+        "button_border_thickness": 1,
+        "arrow_size": 50,
+        "arrow_size_mobile": 32,
+        "arrow_icon_size": 20,
+        "arrow_icon_size_mobile": 12,
+        "arrow_border_thickness": 0,
+        "arrow_show_desktop": true,
+        "arrow_show_mobile": true,
+        "title_color": "#ffffff",
+        "card_border_color": "#121212",
+        "card_shadow_color": "#121212",
+        "card_overlay_color": "#121212",
+        "button_color": "#ffffff",
+        "button_hover_color": "#121212",
+        "button_bg_color": "",
+        "button_bg_hover_color": "#ffffff",
+        "button_border_color": "#ffffff",
+        "button_border_hover_color": "#ffffff",
+        "arrow_color": "#121212",
+        "arrow_hover_color": "#ffffff",
+        "arrow_bg_color": "#ffffff",
+        "arrow_bg_hover_color": "#121212",
+        "arrow_border_color": "#121212",
+        "arrow_border_hover_color": "#454545",
+        "background_color": "#121212",
+        "background_gradient": "",
+        "border_color": "#121212",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 88,
+        "padding_bottom": 80,
+        "padding_horizontal": 0,
+        "padding_horizontal_mobile": 0,
+        "full_width": true,
+        "content_width": 1500,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "image_banner_Gqxg8x": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_qzgXDT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Luxury Hair, Designed for Confidence",
+            "heading_size": "h1"
+          }
+        },
+        "text_JXVYBG": {
+          "type": "text",
+          "settings": {
+            "text": "Discover premium 100% human hair bundles, closures, and frontals crafted for a flawless, natural finish. Elevate your beauty with long-lasting luxury.",
+            "text_style": "body"
+          }
+        },
+        "buttons_JjjnCW": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop Now",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_qzgXDT",
+        "text_JXVYBG",
+        "buttons_JjjnCW"
+      ],
+      "custom_css": [
+        "a:-webkit-any-link {color: white;}"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/NewEDIT05178__2.jpg",
+        "image_2": "shopify://shop_images/NEWEDIT05697__2.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-right",
+        "desktop_content_alignment": "left",
+        "show_text_box": true,
+        "color_scheme": "scheme-4",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "left",
+        "show_text_below": true
+      }
+    }
+  },
+  "order": [
+    "slideshow_tWTybw",
+    "scrolling_eHUKnW",
+    "collage_WqMekj",
+    "image_blocks_8mGhKX",
+    "17751194010a94ec44",
+    "featured_collection",
+    "collection_tabs_JYQJxa",
+    "slider_text_w7ygdX",
+    "image_banner_Gqxg8x"
+  ]
+}

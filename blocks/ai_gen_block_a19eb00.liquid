@@ -1,0 +1,755 @@
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-tabs-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: 50px 0;
+  }
+
+  .ai-collection-tabs__container-{{ ai_gen_id }} {
+    max-width: {{ settings.page_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-collection-tabs__header-{{ ai_gen_id }} {
+    text-align: {{ block.settings.heading_alignment }};
+    margin-bottom: 40px;
+  }
+
+  .ai-collection-tabs__title-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: calc({{ block.settings.heading_size }}px * {{ settings.heading_scale | divided_by: 100.0 }});
+    color: rgb(var(--color-foreground));
+  }
+
+  .ai-collection-tabs__nav-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: {{ block.settings.tab_alignment }};
+  }
+
+  .ai-collection-tabs__nav-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-collection-tabs__tab-button-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    color: rgba(var(--color-foreground), 0.7);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .ai-collection-tabs__tab-button-{{ ai_gen_id }}:hover {
+    color: rgb(var(--color-foreground));
+  }
+
+  .ai-collection-tabs__tab-button-{{ ai_gen_id }}.active {
+    color: rgb(var(--color-foreground));
+    border-bottom-color: {{ block.settings.active_tab_color }};
+  }
+
+  .ai-collection-tabs__content-{{ ai_gen_id }} {
+    position: relative;
+    min-height: 300px;
+  }
+
+  .ai-collection-tabs__panel-{{ ai_gen_id }} {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .ai-collection-tabs__panel-{{ ai_gen_id }}.active {
+    display: block;
+    animation: ai-collection-tabs-fade-in-{{ ai_gen_id }} 0.3s ease forwards;
+  }
+
+  @keyframes ai-collection-tabs-fade-in-{{ ai_gen_id }} {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ai-collection-tabs__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.columns_desktop }}, 1fr);
+    gap: {{ settings.spacing_grid_vertical }}px {{ settings.spacing_grid_horizontal }}px;
+  }
+
+  .ai-collection-tabs__card-{{ ai_gen_id }} {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    {% if settings.collection_card_style == 'card' %}
+      background-color: rgb(var(--color-background));
+      border-radius: {{ settings.collection_card_corner_radius }}px;
+      {% if settings.collection_card_border_thickness > 0 %}
+        border: {{ settings.collection_card_border_thickness }}px solid rgba(var(--color-foreground), {{ settings.collection_card_border_opacity | divided_by: 100.0 }});
+      {% endif %}
+      {% if settings.collection_card_shadow_opacity > 0 %}
+        box-shadow: {{ settings.collection_card_shadow_horizontal_offset }}px {{ settings.collection_card_shadow_vertical_offset }}px {{ settings.collection_card_shadow_blur }}px rgba(var(--color-shadow), {{ settings.collection_card_shadow_opacity | divided_by: 100.0 }});
+      {% endif %}
+    {% endif %}
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-collection-tabs__card-{{ ai_gen_id }}:hover {
+    {% if block.settings.enable_hover_effect %}
+      transform: translateY(-4px);
+      {% if settings.collection_card_shadow_opacity > 0 %}
+        box-shadow: {{ settings.collection_card_shadow_horizontal_offset }}px {{ settings.collection_card_shadow_vertical_offset | plus: 4 }}px {{ settings.collection_card_shadow_blur | plus: 5 }}px rgba(var(--color-shadow), {{ settings.collection_card_shadow_opacity | divided_by: 100.0 }});
+      {% endif %}
+    {% endif %}
+  }
+
+  .ai-collection-tabs__card-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+    border-radius: {{ settings.collection_card_corner_radius }}px {{ settings.collection_card_corner_radius }}px 0 0;
+    {% if settings.collection_card_image_padding > 0 %}
+      padding: {{ settings.collection_card_image_padding }}px;
+    {% endif %}
+  }
+
+  .ai-collection-tabs__card-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-collection-tabs__card-{{ ai_gen_id }}:hover .ai-collection-tabs__card-image-{{ ai_gen_id }} {
+    {% if block.settings.enable_hover_effect %}
+      transform: scale(1.05);
+    {% endif %}
+  }
+
+  .ai-collection-tabs__card-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(var(--color-foreground), 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-collection-tabs__card-placeholder-{{ ai_gen_id }} svg {
+    width: 50%;
+    height: 50%;
+    opacity: 0.3;
+  }
+
+  .ai-collection-tabs__card-info-{{ ai_gen_id }} {
+    padding: 16px;
+    text-align: {{ settings.collection_card_text_alignment }};
+  }
+
+  .ai-collection-tabs__card-title-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgb(var(--color-foreground));
+  }
+
+  .ai-collection-tabs__empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(var(--color-foreground), 0.6);
+  }
+
+  .ai-collection-tabs__empty-state-{{ ai_gen_id }} p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-collection-tabs__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_tablet }}, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-collection-tabs__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+    }
+
+    .ai-collection-tabs__nav-{{ ai_gen_id }} {
+      justify-content: flex-start;
+    }
+
+    .ai-collection-tabs__tab-button-{{ ai_gen_id }} {
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+  }
+{% endstyle %}
+
+<collection-tabs-{{ ai_gen_id }} class="ai-collection-tabs-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-collection-tabs__container-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <div class="ai-collection-tabs__header-{{ ai_gen_id }}">
+        <h2 class="ai-collection-tabs__title-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    {% assign tab_count = 0 %}
+    {% if block.settings.collection_1 != blank %}
+      {% assign tab_count = tab_count | plus: 1 %}
+    {% endif %}
+    {% if block.settings.collection_2 != blank %}
+      {% assign tab_count = tab_count | plus: 1 %}
+    {% endif %}
+    {% if block.settings.collection_3 != blank %}
+      {% assign tab_count = tab_count | plus: 1 %}
+    {% endif %}
+    {% if block.settings.collection_4 != blank %}
+      {% assign tab_count = tab_count | plus: 1 %}
+    {% endif %}
+
+    {% if tab_count > 0 %}
+      <div class="ai-collection-tabs__nav-{{ ai_gen_id }}" role="tablist">
+        {% if block.settings.collection_1 != blank %}
+          <button
+            class="ai-collection-tabs__tab-button-{{ ai_gen_id }} active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="ai-collection-tabs-panel-{{ ai_gen_id }}-1"
+            id="ai-collection-tabs-tab-{{ ai_gen_id }}-1"
+            data-tab-index="1"
+          >
+            {{ block.settings.tab_label_1 }}
+          </button>
+        {% endif %}
+        {% if block.settings.collection_2 != blank %}
+          <button
+            class="ai-collection-tabs__tab-button-{{ ai_gen_id }}"
+            role="tab"
+            aria-selected="false"
+            aria-controls="ai-collection-tabs-panel-{{ ai_gen_id }}-2"
+            id="ai-collection-tabs-tab-{{ ai_gen_id }}-2"
+            data-tab-index="2"
+          >
+            {{ block.settings.tab_label_2 }}
+          </button>
+        {% endif %}
+        {% if block.settings.collection_3 != blank %}
+          <button
+            class="ai-collection-tabs__tab-button-{{ ai_gen_id }}"
+            role="tab"
+            aria-selected="false"
+            aria-controls="ai-collection-tabs-panel-{{ ai_gen_id }}-3"
+            id="ai-collection-tabs-tab-{{ ai_gen_id }}-3"
+            data-tab-index="3"
+          >
+            {{ block.settings.tab_label_3 }}
+          </button>
+        {% endif %}
+        {% if block.settings.collection_4 != blank %}
+          <button
+            class="ai-collection-tabs__tab-button-{{ ai_gen_id }}"
+            role="tab"
+            aria-selected="false"
+            aria-controls="ai-collection-tabs-panel-{{ ai_gen_id }}-4"
+            id="ai-collection-tabs-tab-{{ ai_gen_id }}-4"
+            data-tab-index="4"
+          >
+            {{ block.settings.tab_label_4 }}
+          </button>
+        {% endif %}
+      </div>
+
+      <div class="ai-collection-tabs__content-{{ ai_gen_id }}">
+        {% if block.settings.collection_1 != blank %}
+          <div
+            class="ai-collection-tabs__panel-{{ ai_gen_id }} active"
+            role="tabpanel"
+            id="ai-collection-tabs-panel-{{ ai_gen_id }}-1"
+            aria-labelledby="ai-collection-tabs-tab-{{ ai_gen_id }}-1"
+          >
+            {% assign collection = block.settings.collection_1 %}
+            {% if collection.products.size > 0 %}
+              <div class="ai-collection-tabs__grid-{{ ai_gen_id }}">
+
+                  {% assign selected_collection = block.settings.collection %}
+
+{% if selected_collection != blank %}
+  {% for product in selected_collection.products limit: block.settings.products_to_show %}
+    
+    <li
+      id="Slide-{{ section.id }}-{{ forloop.index }}"
+      class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+      {% if settings.animations_reveal_on_scroll %}
+        data-cascade
+        style="--animation-order: {{ forloop.index }};"
+      {% endif %}
+    >
+      
+      {% render 'card-product',
+        card_product: product,
+        media_aspect_ratio: section.settings.image_ratio,
+        image_shape: section.settings.image_shape,
+        lazy_load: lazy_load,
+        show_secondary_image: section.settings.show_secondary_image,
+        show_vendor: section.settings.show_vendor,
+        show_rating: section.settings.show_rating,
+        skip_styles: skip_card_product_styles,
+        section_id: section.id,
+        quick_add: section.settings.quick_add
+      %}
+      
+    </li>
+
+  {% endfor %}
+{% endif %}
+              </div>
+            {% else %}
+              <div class="ai-collection-tabs__empty-state-{{ ai_gen_id }}">
+                <p>This collection is empty. Add products to display them here.</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if block.settings.collection_2 != blank %}
+          <div
+            class="ai-collection-tabs__panel-{{ ai_gen_id }}"
+            role="tabpanel"
+            id="ai-collection-tabs-panel-{{ ai_gen_id }}-2"
+            aria-labelledby="ai-collection-tabs-tab-{{ ai_gen_id }}-2"
+          >
+            {% assign collection = block.settings.collection_2 %}
+            {% if collection.products.size > 0 %}
+              <div class="ai-collection-tabs__grid-{{ ai_gen_id }}">
+                {% for product in collection.products limit: block.settings.products_to_show %}
+                  <a href="{{ product.url }}" class="ai-collection-tabs__card-{{ ai_gen_id }}">
+                    <div class="ai-collection-tabs__card-image-wrapper-{{ ai_gen_id }}">
+                      {% if product.featured_image %}
+                        <img
+                          src="{{ product.featured_image | image_url: width: 600 }}"
+                          alt="{{ product.featured_image.alt | escape }}"
+                          class="ai-collection-tabs__card-image-{{ ai_gen_id }}"
+                          loading="lazy"
+                          width="600"
+                          height="600"
+                        >
+                      {% else %}
+                        <div class="ai-collection-tabs__card-placeholder-{{ ai_gen_id }}">
+                          {{ 'product-1' | placeholder_svg_tag }}
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="ai-collection-tabs__card-info-{{ ai_gen_id }}">
+                      <h3 class="ai-collection-tabs__card-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="ai-collection-tabs__empty-state-{{ ai_gen_id }}">
+                <p>This collection is empty. Add products to display them here.</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if block.settings.collection_3 != blank %}
+          <div
+            class="ai-collection-tabs__panel-{{ ai_gen_id }}"
+            role="tabpanel"
+            id="ai-collection-tabs-panel-{{ ai_gen_id }}-3"
+            aria-labelledby="ai-collection-tabs-tab-{{ ai_gen_id }}-3"
+          >
+            {% assign collection = block.settings.collection_3 %}
+            {% if collection.products.size > 0 %}
+              <div class="ai-collection-tabs__grid-{{ ai_gen_id }}">
+                {% for product in collection.products limit: block.settings.products_to_show %}
+                  <a href="{{ product.url }}" class="ai-collection-tabs__card-{{ ai_gen_id }}">
+                    <div class="ai-collection-tabs__card-image-wrapper-{{ ai_gen_id }}">
+                      {% if product.featured_image %}
+                        <img
+                          src="{{ product.featured_image | image_url: width: 600 }}"
+                          alt="{{ product.featured_image.alt | escape }}"
+                          class="ai-collection-tabs__card-image-{{ ai_gen_id }}"
+                          loading="lazy"
+                          width="600"
+                          height="600"
+                        >
+                      {% else %}
+                        <div class="ai-collection-tabs__card-placeholder-{{ ai_gen_id }}">
+                          {{ 'product-1' | placeholder_svg_tag }}
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="ai-collection-tabs__card-info-{{ ai_gen_id }}">
+                      <h3 class="ai-collection-tabs__card-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="ai-collection-tabs__empty-state-{{ ai_gen_id }}">
+                <p>This collection is empty. Add products to display them here.</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if block.settings.collection_4 != blank %}
+          <div
+            class="ai-collection-tabs__panel-{{ ai_gen_id }}"
+            role="tabpanel"
+            id="ai-collection-tabs-panel-{{ ai_gen_id }}-4"
+            aria-labelledby="ai-collection-tabs-tab-{{ ai_gen_id }}-4"
+          >
+            {% assign collection = block.settings.collection_4 %}
+            {% if collection.products.size > 0 %}
+              <div class="ai-collection-tabs__grid-{{ ai_gen_id }}">
+                {% for product in collection.products limit: block.settings.products_to_show %}
+                  <a href="{{ product.url }}" class="ai-collection-tabs__card-{{ ai_gen_id }}">
+                    <div class="ai-collection-tabs__card-image-wrapper-{{ ai_gen_id }}">
+                      {% if product.featured_image %}
+                        <img
+                          src="{{ product.featured_image | image_url: width: 600 }}"
+                          alt="{{ product.featured_image.alt | escape }}"
+                          class="ai-collection-tabs__card-image-{{ ai_gen_id }}"
+                          loading="lazy"
+                          width="600"
+                          height="600"
+                        >
+                      {% else %}
+                        <div class="ai-collection-tabs__card-placeholder-{{ ai_gen_id }}">
+                          {{ 'product-1' | placeholder_svg_tag }}
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="ai-collection-tabs__card-info-{{ ai_gen_id }}">
+                      <h3 class="ai-collection-tabs__card-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="ai-collection-tabs__empty-state-{{ ai_gen_id }}">
+                <p>This collection is empty. Add products to display them here.</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="ai-collection-tabs__empty-state-{{ ai_gen_id }}">
+        <p>Select collections for your tabs in the theme editor.</p>
+      </div>
+    {% endif %}
+  </div>
+</collection-tabs-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CollectionTabs{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.tabButtons = this.querySelectorAll('.ai-collection-tabs__tab-button-{{ ai_gen_id }}');
+        this.tabPanels = this.querySelectorAll('.ai-collection-tabs__panel-{{ ai_gen_id }}');
+        this.setupEventListeners();
+        this.setupKeyboardNavigation();
+      }
+
+      setupEventListeners() {
+        this.tabButtons.forEach((button) => {
+          button.addEventListener('click', (e) => {
+            const tabIndex = e.target.dataset.tabIndex;
+            this.switchTab(tabIndex);
+          });
+        });
+      }
+
+      setupKeyboardNavigation() {
+        this.tabButtons.forEach((button, index) => {
+          button.addEventListener('keydown', (e) => {
+            let newIndex = index;
+
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              newIndex = index + 1 >= this.tabButtons.length ? 0 : index + 1;
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              newIndex = index - 1 < 0 ? this.tabButtons.length - 1 : index - 1;
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              newIndex = 0;
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              newIndex = this.tabButtons.length - 1;
+            } else {
+              return;
+            }
+
+            this.tabButtons[newIndex].focus();
+            this.switchTab(this.tabButtons[newIndex].dataset.tabIndex);
+          });
+        });
+      }
+
+      switchTab(tabIndex) {
+        this.tabButtons.forEach((btn) => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+
+        this.tabPanels.forEach((panel) => {
+          panel.classList.remove('active');
+        });
+
+        const activeButton = this.querySelector(`[data-tab-index="${tabIndex}"]`);
+        const activePanel = this.querySelector(`#ai-collection-tabs-panel-{{ ai_gen_id }}-${tabIndex}`);
+
+        if (activeButton && activePanel) {
+          activeButton.classList.add('active');
+          activeButton.setAttribute('aria-selected', 'true');
+          activePanel.classList.add('active');
+        }
+      }
+    }
+
+    customElements.define('collection-tabs-{{ ai_gen_id }}', CollectionTabs{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Collection tabs",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Tab settings"
+    },
+    {
+      "type": "select",
+      "id": "tab_alignment",
+      "label": "Tab alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "active_tab_color",
+      "label": "Active tab color",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Tab 1"
+    },
+    {
+      "type": "text",
+      "id": "tab_label_1",
+      "label": "Tab label",
+      "default": "New arrivals"
+    },
+    {
+      "type": "collection",
+      "id": "collection_1",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Tab 2"
+    },
+    {
+      "type": "text",
+      "id": "tab_label_2",
+      "label": "Tab label",
+      "default": "Best sellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Tab 3"
+    },
+    {
+      "type": "text",
+      "id": "tab_label_3",
+      "label": "Tab label",
+      "default": "Featured"
+    },
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Tab 4"
+    },
+    {
+      "type": "text",
+      "id": "tab_label_4",
+      "label": "Tab label",
+      "default": "Sale"
+    },
+    {
+      "type": "collection",
+      "id": "collection_4",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to show",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_tablet",
+      "label": "Columns on tablet",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_effect",
+      "label": "Enable hover effect",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection tabs"
+    }
+  ]
+}
+{% endschema %}

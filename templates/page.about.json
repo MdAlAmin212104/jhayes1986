@@ -1,0 +1,228 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Confidence Starts With Your Hair",
+            "heading_size": "h1"
+          }
+        },
+        "text_zBV8nW": {
+          "type": "text",
+          "settings": {
+            "text": "Soft, full, and flawless bundles crafted to enhance your natural beauty and style.",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Get Yours Today",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text_zBV8nW",
+        "button"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a.button.button--secondary {color: white;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/EDITNOGUYallc05357__2.jpg",
+        "image_overlay_opacity": 40,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-10f97a95-7b48-4857-93ef-2302ae2dc3c6",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
+    "rich_text_kRN7Nf": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_6UncbY": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Seductive Strands",
+            "heading_size": "h1"
+          }
+        },
+        "text_gVEaLc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At Seductive Strands, we believe hair is more than beauty—it’s confidence, identity, and self-expression. That’s why we are dedicated to providing premium 100% human hair that looks natural, feels luxurious, and lasts beautifully over time.</p><p>Each bundle is carefully selected and crafted to ensure thickness, softness, and durability from root to tip. Whether you prefer sleek straight, soft waves, or bold curls, our collections are designed to blend seamlessly and elevate your style effortlessly.</p><p>We are passionate about quality, consistency, and luxury—delivering hair that empowers women to feel confident in every moment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_6UncbY",
+        "text_gVEaLc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "block_width": false,
+        "padding_top": 20,
+        "padding_bottom": 40
+      }
+    },
+    "multicolumn_hKg6e4": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_fqDkED": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/beauty-portrait-pretty-ginger-woman-with-long-hair-touching-her-hair-looking-away.jpg",
+            "title": "100% Human Hair",
+            "text": "<p>We source only premium human hair to ensure a natural look, soft texture, and long-lasting performance you can trust.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_LW4aNa": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/styled-hair-extensions-beauty-salon.jpg",
+            "title": "Root-to-Tip Volume",
+            "text": "<p>Our bundles are full and thick from root to end, giving you the perfect volume for a flawless, complete install.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_pFbjyR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/non-shedding-tangle-free-natural-human-hair.jpg",
+            "title": "Minimal Shedding",
+            "text": "<p>Enjoy smooth, manageable hair with minimal shedding and tangling when properly cared for.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_RXiakz": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/portrait-beautiful-woman-with-modern-hairstyle-studio-pretty-lady-black-dress-looking-camera-hairstyle-concept.jpg",
+            "title": "Durable & Reliable",
+            "text": "<p>Designed for long-term use, our hair maintains its beauty and quality even after multiple wears.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_fqDkED",
+        "column_LW4aNa",
+        "column_pFbjyR",
+        "column_RXiakz"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Why Choose Us",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-4",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_with_text_E4ybjd": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_kxiPgj": {
+          "type": "caption",
+          "settings": {
+            "caption": "Seductive Strands",
+            "text_style": "subtitle",
+            "text_size": "large"
+          }
+        },
+        "heading_4ppFBA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Luxury Hair That Speaks Confidence",
+            "heading_size": "h1"
+          }
+        },
+        "text_9wmULB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our hair is carefully sourced and crafted to deliver the highest quality experience. Each bundle is made from 100% premium human hair, offering softness, fullness, and long-lasting beauty.</p><p>Designed for women who value elegance and versatility, our collections blend seamlessly while allowing you to style, color, and wear with confidence every day.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "caption_kxiPgj",
+        "heading_4ppFBA",
+        "text_9wmULB"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/EDITfc05357__2.jpg",
+        "height": "adapt",
+        "desktop_image_width": "small",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-4",
+        "color_scheme": "scheme-4",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner",
+    "rich_text_kRN7Nf",
+    "multicolumn_hKg6e4",
+    "image_with_text_E4ybjd"
+  ]
+}

@@ -1,0 +1,147 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "collapsible_content_EPfKbd": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_xH4pyK": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What type of hair do you offer?",
+            "icon": "check_mark",
+            "row_content": "<p>We offer <strong>100% premium human hair</strong> that is soft, natural-looking, and long-lasting. Our collections include straight, body wave, and curly textures, as well as closures and frontals.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_CFqhXk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I dye or color the hair?",
+            "icon": "check_mark",
+            "row_content": "<p>Yes! All of our hair is made from 100% human hair and can be dyed, bleached, or colored. For best results, we recommend having a professional stylist handle any chemical processing.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_z6CjME": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does the hair last?",
+            "icon": "check_mark",
+            "row_content": "<p>With proper care, our hair can last <strong>12 months or longer</strong>. Longevity depends on how well the hair is maintained and how often it is worn or styled.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Gpez8i": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Does the hair shed or tangle?",
+            "icon": "check_mark",
+            "row_content": "<p>Our hair is designed to have <strong>minimal shedding and tangling</strong>. Proper care—such as gentle brushing and regular conditioning—will help maintain its quality.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_EY7NjT": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use heat styling tools?",
+            "icon": "check_mark",
+            "row_content": "<p>Yes, you can straighten, curl, and style the hair using heat tools. Always use a heat protectant to maintain the hair’s softness and longevity.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_TjmVHw": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How many bundles do I need?",
+            "icon": "check_mark",
+            "row_content": "<ul><li>12”–16”: 2–3 bundles</li><li>18”–22”: 3 bundles</li><li>24” & longer: 4 bundles for full volume</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_row_y9Rqdr": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is the difference between closures and frontals?",
+            "icon": "check_mark",
+            "row_content": "<p>Closures cover a smaller area (4x4, 5x5, 6x6) and are great for a natural part. Frontals provide <strong>ear-to-ear coverage</strong>, allowing more styling options like deep side parts and pulled-back styles.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_D4MYpM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How should I care for my hair?",
+            "icon": "check_mark",
+            "row_content": "<ul><li>Wash with sulfate-free shampoo</li><li>Condition regularly</li><li>Avoid excessive heat</li><li>Store properly when not in use</li></ul><p>Proper care will keep your hair soft, shiny, and long-lasting.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_FpEWCB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer refunds or exchanges?",
+            "icon": "check_mark",
+            "row_content": "<p>Please check our return policy. We only accept returns on unused hair in its original condition and packaging.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_aTpFKM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does shipping take?",
+            "icon": "check_mark",
+            "row_content": "<p>Shipping times may vary depending on your location, but most orders are processed within <strong>1–3 business days</strong> and delivered within <strong>5–10 business days</strong>.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_xH4pyK",
+        "collapsible_row_CFqhXk",
+        "collapsible_row_z6CjME",
+        "collapsible_row_Gpez8i",
+        "collapsible_row_EY7NjT",
+        "collapsible_row_TjmVHw",
+        "collapsible_row_y9Rqdr",
+        "collapsible_row_D4MYpM",
+        "collapsible_row_FpEWCB",
+        "collapsible_row_aTpFKM"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "row",
+        "container_color_scheme": "scheme-10f97a95-7b48-4857-93ef-2302ae2dc3c6",
+        "color_scheme": "scheme-4",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collapsible_content_EPfKbd"
+  ]
+}

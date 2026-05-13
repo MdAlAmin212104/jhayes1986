@@ -1,0 +1,485 @@
+
+
+{%- liquid
+  assign pause_on_hover        = section.settings.pause_on_hover
+  assign speed                 = section.settings.speed
+  assign image_height          = section.settings.image_height
+  assign item_gap              = section.settings.item_gap
+  assign image_text_gap        = section.settings.image_text_gap
+  assign image_border_radius   = section.settings.image_border_radius
+  assign font_size             = section.settings.font_size
+
+  assign background_image          = section.settings.background_image
+  assign full_width                = section.settings.full_width
+  assign content_width             = section.settings.content_width
+  assign padding_desktop           = section.settings.padding_desktop
+  assign padding_tablet_mobile     = section.settings.padding_tablet_mobile
+  assign margin_desktop            = section.settings.margin_desktop
+  assign margin_bottom_desktop     = section.settings.margin_bottom_desktop
+  assign margin_tablet_mobile      = section.settings.margin_tablet_mobile
+  assign margin_bottom_tablet_mobile = section.settings.margin_bottom_tablet_mobile
+
+  assign background_color   = section.settings.background_color
+  assign foreground_color   = section.settings.foreground_color
+-%}
+
+{%- style -%}
+  .versio-section *,
+  .versio-section *::after,
+  .versio-section *::before {
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} > .versio-section_container,
+  #shopify-section-{{ section.id }} > .versio-section_content {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #shopify-section-{{ section.id }} > .versio-section_content {
+    padding: 0 15px;
+  }
+
+  #shopify-section-{{ section.id }} > .versio-section_container {
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: unset !important;
+  }
+
+  .versio-scrolling-section {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .versio-scrolling-section > .marquee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .versio-scrolling-section > .marquee:hover > .marquee__item {
+    animation-play-state: var(--pause_on_hover);
+  }
+
+  .versio-scrolling-section > .marquee > .marquee__item {
+    display: inline-flex !important;
+    flex-direction: row;
+    align-items: center;
+    will-change: transform;
+    animation: marquee var(--speed_marquee) linear infinite;
+  }
+
+  .versio-scrolling-section > .marquee > .marquee__item > .marquee__content {
+    display: inline-flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0 var(--item-gap);
+    height: var(--image-height);
+    min-height: var(--image-height);
+  }
+
+  .versio-scrolling-section > .marquee > .marquee__item > .marquee__content > .marquee-image-wrapper {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: var(--image-height);
+    min-height: var(--image-height);
+    line-height: 0;
+    margin-right: var(--image-text-gap);
+    flex-shrink: 0;
+  }
+
+  .versio-scrolling-section > .marquee > .marquee__item > .marquee__content > .marquee-image-wrapper > img {
+    width: auto;
+    height: 100%;
+    max-height: var(--image-height);
+    min-height: 20px;
+    object-fit: contain;
+    vertical-align: middle;
+    border-radius: var(--image-border-radius);
+    display: block;
+  }
+
+  .versio-scrolling-section > .marquee > .marquee__item > .marquee__content > .marquee-text {
+    font-size: var(--font-size);
+    white-space: nowrap;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} {
+    --versio-section-background-color: {{ background_color.red }},{{ background_color.green }},{{ background_color.blue }};
+    --versio-section-foreground-color: {{ foreground_color.red }},{{ foreground_color.green }},{{ foreground_color.blue }};
+  }
+
+  {%- if background_color != blank -%}
+    #shopify-section-{{ section.id }} > .versio-section_container {
+      background: rgb(var(--versio-section-background-color));
+    }
+
+    #shopify-section-{{ section.id }} .versio-section__foreground--color {
+      color: rgb(var(--versio-section-foreground-color));
+    }
+  {%- endif -%}
+
+  {%- if background_image != blank -%}
+    #shopify-section-{{ section.id }} > .versio-section_container {
+      background-image: url('{{ background_image | image_url }}');
+    }
+  {%- endif -%}
+
+  {%- unless full_width -%}
+    #shopify-section-{{ section.id }} > .versio-section_container > .versio-section_content {
+      max-width: {{ content_width }}rem;
+    }
+  {%- endunless -%}
+
+  @media screen and (min-width: 1280px) {
+    #shopify-section-{{ section.id }} > .versio-section_container {
+      padding: {{ padding_desktop }}px 0;
+    }
+    #shopify-section-{{ section.id }} {
+      margin-top: {{ margin_desktop }}px;
+      margin-bottom: {{ margin_bottom_desktop }}px;
+    }
+  }
+
+  @media screen and (max-width: 1279px) {
+    #shopify-section-{{ section.id }} > .versio-section_container {
+      padding: {{ padding_tablet_mobile }}px 0;
+    }
+    #shopify-section-{{ section.id }} {
+      margin-top: {{ margin_tablet_mobile }}px;
+      margin-bottom: {{ margin_bottom_tablet_mobile }}px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .versio-scrolling-section > .marquee > .marquee__item > .marquee__content {
+      gap: 10px;
+      margin: 0 calc(var(--item-gap) / 2);
+      height: calc(var(--image-height) * 0.8);
+    }
+    .versio-scrolling-section > .marquee > .marquee__item > .marquee__content > .marquee-image-wrapper {
+      height: calc(var(--image-height) * 0.8);
+      min-height: calc(var(--image-height) * 0.8);
+    }
+    .versio-scrolling-section > .marquee > .marquee__item > .marquee__content > .marquee-image-wrapper > img {
+      max-height: calc(var(--image-height) * 0.8);
+    }
+    .versio-scrolling-section > .marquee > .marquee__item > .marquee__content > .marquee-text {
+      font-size: calc(var(--font-size) * 0.9);
+    }
+  }
+
+
+
+  
+  .vso-node--v2 {
+    display: block;
+  }
+{%- endstyle -%}
+
+<div class="vso-node versio-section_container color-{{ section.settings.color_scheme }} gradient">
+  <div class="versio-section_content" style="padding-left: 0px; padding-right: 0px;">
+    <div class="versio-section-body">
+      <div
+        class="versio-scrolling-section"
+        style="--image-height: {{ image_height }}px; --item-gap: {{ item_gap }}px; --font-size: {{ font_size }}px; --speed_marquee: {{ speed }}s; --pause_on_hover: {% if pause_on_hover %}paused{% else %}running{% endif %}; --image-text-gap: {{ image_text_gap }}px; --image-border-radius: {{ image_border_radius }}px;"
+      >
+        <div class="marquee">
+          {% capture marquee_comp %}
+          <div class="marquee__item">
+            {% for i in (1..6) %}
+              {%- for block in section.blocks -%}
+                <div class="marquee__content versio-section__foreground--color">
+                  {% if block.settings.image %}
+                    <div class="marquee-image-wrapper">
+                      {% assign img_height = image_height | at_most: 200 %}
+                      {{ block.settings.image | image_url: height: img_height | image_tag: sizes: '(max-width: 767px) 80px, (max-width: 1199px) 120px, 200px', widths: '80, 120, 160, 200, 240, 320, 400', loading: 'lazy', alt: block.settings.text | default: shop.name }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.text != blank %}
+                    <p class="marquee-text">
+                      {% if block.settings.link != blank %}
+                        <a class="versio-section__foreground--color" href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+                      {% else %}{{ block.settings.text }}{% endif %}
+                    </p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+          {% endcapture %}
+          {{ marquee_comp }}
+          {{ marquee_comp }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const outer = document.getElementById('shopify-section-{{ section.id }}');
+  if(outer){
+    outer.classList.toggle('section--full-width', {{ full_width | json }});
+    outer.classList.toggle('section--page-width', !{{ full_width | json }});
+  }
+  if (Shopify && Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(evt){
+      if(evt.detail.sectionId === '{{ section.id }}'){
+        const el = document.getElementById('shopify-section-' + evt.detail.sectionId);
+        if(el){
+          el.classList.toggle('section--full-width', {{ full_width | json }});
+          el.classList.toggle('section--page-width', !{{ full_width | json }});
+        }
+      }
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Scrolling",
+  "class": "section versio-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Scrolling settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed (seconds)",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image height",
+      "min": 20,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "Space between items",
+      "min": 10,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "image_text_gap",
+      "label": "Gap between image and text",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image border radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Section layout"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 0,
+      "max": 400,
+      "step": 10,
+      "unit": "rem",
+      "label": "Section content width",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding desktop",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_tablet_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding tablet, mobile",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "margin_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin bottom desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_tablet_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top tablet, mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_tablet_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin bottom tablet, mobile",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Section colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (optional)"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Scrolling text here"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": { "text": "Free shipping on all orders" }
+        },
+        {
+          "type": "item",
+          "settings": { "text": "30 day trial period" }
+        },
+        {
+          "type": "item",
+          "settings": { "text": "Simple return policy" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
