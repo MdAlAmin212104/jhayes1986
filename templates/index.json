@@ -156,43 +156,90 @@
         "foreground_color": "#ffffff"
       }
     },
-    "collage_WqMekj": {
-      "type": "collage",
+    "custom_collage_DmjEra": {
+      "type": "custom-collage",
       "blocks": {
-        "collection_gMKPNV": {
-          "type": "collection",
+        "image_tUPLAK": {
+          "type": "image",
           "settings": {
-            "collection": "bundles"
+            "image": "shopify://shop_images/NEWEDIT05697__2.jpg",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30,
+            "subheading": "Soft, Full & 100% Premium Human Hair",
+            "heading": "Luxury Hair Bundles",
+            "heading_size": "h2",
+            "description": "<p>Shop premium human hair bundles for flawless installs, natural volume, and long-lasting beauty.</p>",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/bundles",
+            "text_position": "bottom-left",
+            "text_alignment": "left",
+            "transparent_background": false,
+            "image_border_radius": 10,
+            "block_border_radius": 10,
+            "block_opacity": 0,
+            "color_scheme": "scheme-3"
           }
         },
-        "collection_FamiTL": {
-          "type": "collection",
+        "image_XNL8WQ": {
+          "type": "image",
           "settings": {
-            "collection": "closures"
+            "image": "shopify://shop_images/NEWEDIT05425__2_bf61b9f7-7ec0-4f46-9251-06eeec970e14.png",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30,
+            "subheading": "Natural Look. Flawless Finish. Everyday Confidence.",
+            "heading": "Premium Human Hair Wigs",
+            "heading_size": "h2",
+            "description": "<p>Discover luxury human hair wigs designed for comfort, style, and a seamless natural look.</p>",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/wigs",
+            "text_position": "bottom-left",
+            "text_alignment": "left",
+            "transparent_background": false,
+            "image_border_radius": 10,
+            "block_border_radius": 10,
+            "block_opacity": 0,
+            "color_scheme": "scheme-3"
           }
         },
-        "collection_UBdtzY": {
-          "type": "collection",
+        "image_rp4qCK": {
+          "type": "image",
           "settings": {
-            "collection": "wigs"
+            "image": "shopify://shop_images/NEWBWEDIT04843__2.png",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30,
+            "subheading": "Seamless Blend With Natural Hairline Finish",
+            "heading": "HD Closures & Frontals",
+            "heading_size": "h2",
+            "description": "<p>Premium HD closures and frontals for a flawless blend and realistic scalp appearance.</p>",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/closures",
+            "text_position": "bottom-left",
+            "text_alignment": "left",
+            "transparent_background": false,
+            "image_border_radius": 10,
+            "block_border_radius": 10,
+            "block_opacity": 0,
+            "color_scheme": "scheme-3"
           }
         }
       },
       "block_order": [
-        "collection_gMKPNV",
-        "collection_FamiTL",
-        "collection_UBdtzY"
+        "image_tUPLAK",
+        "image_XNL8WQ",
+        "image_rp4qCK"
       ],
-      "name": "t:sections.collage.presets.name",
+      "custom_css": [
+        "a:empty,ul:empty,dl:empty,div:empty,section:empty,article:empty,p:empty,h1:empty,h2:empty,h3:empty,h4:empty,h5:empty,h6:empty {display: block;}",
+        "a:-webkit-any-link {color: white;}"
+      ],
+      "name": "Custom Collage",
       "settings": {
-        "heading": "Multimedia collage",
+        "heading": "Shop By Category",
         "heading_size": "h1",
         "desktop_layout": "left",
-        "mobile_layout": "column",
-        "card_styles": "product-card-wrapper",
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "color_scheme": "scheme-4",
+        "padding_top": 20,
+        "padding_bottom": 60
       }
     },
     "image_blocks_8mGhKX": {
@@ -528,7 +575,7 @@
   "order": [
     "slideshow_tWTybw",
     "scrolling_eHUKnW",
-    "collage_WqMekj",
+    "custom_collage_DmjEra",
     "image_blocks_8mGhKX",
     "17751194010a94ec44",
     "featured_collection",
